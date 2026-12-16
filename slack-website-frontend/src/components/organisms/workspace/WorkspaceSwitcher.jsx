@@ -15,12 +15,14 @@ export const WorkspaceSwitcher = () => {
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger>
-                <Button
-                    className='size-9 relative overflow-hidden bg-[#ABABAD] hover:bg-[#ABABAD]/80 font-semibold text-slate-800 text-xl'
-                >
-                    {isFetching ? (<Loader className='size-5 animate-spin' />) : workspace?.name.charAt(0).toUpperCase()}
-                </Button>
+            <DropdownMenuTrigger
+                render={
+                    <Button
+                        className='size-9 relative overflow-hidden bg-[#ABABAD] hover:bg-[#ABABAD]/80 font-semibold text-slate-800 text-xl'
+                    />
+                }
+            >
+                {isFetching ? (<Loader className='size-5 animate-spin' />) : workspace?.name.charAt(0).toUpperCase()}
             </DropdownMenuTrigger>
             <DropdownMenuContent>
                 <DropdownMenuItem

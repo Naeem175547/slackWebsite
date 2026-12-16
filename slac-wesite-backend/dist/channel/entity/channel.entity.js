@@ -13,6 +13,9 @@ import { WorkspaceEntity } from "../../workspace/entity/workspace.entity.js";
 let ChannelEntity = class ChannelEntity {
     id;
     name;
+    isDirect;
+    dmUserA;
+    dmUserB;
     createdAt;
     updatedAt;
     messages;
@@ -26,6 +29,18 @@ __decorate([
     Column(),
     __metadata("design:type", String)
 ], ChannelEntity.prototype, "name", void 0);
+__decorate([
+    Column({ default: false }),
+    __metadata("design:type", Boolean)
+], ChannelEntity.prototype, "isDirect", void 0);
+__decorate([
+    Column({ type: 'int', nullable: true }),
+    __metadata("design:type", Object)
+], ChannelEntity.prototype, "dmUserA", void 0);
+__decorate([
+    Column({ type: 'int', nullable: true }),
+    __metadata("design:type", Object)
+], ChannelEntity.prototype, "dmUserB", void 0);
 __decorate([
     CreateDateColumn(),
     __metadata("design:type", Date)

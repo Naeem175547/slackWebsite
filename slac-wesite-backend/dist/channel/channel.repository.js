@@ -14,10 +14,29 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { ChannelEntity } from './entity/channel.entity.js';
 import { Repository } from 'typeorm/repository/Repository.js';
+import { WorkspaceEntity } from '../workspace/entity/workspace.entity.js';
 let ChannelRepository = class ChannelRepository {
     channelRepository;
-    constructor(channelRepository) {
+    workspaceRepository;
+    constructor(channelRepository, workspaceRepository) {
         this.channelRepository = channelRepository;
+        this.workspaceRepository = workspaceRepository;
+    }
+    async getWorkspaceWithMembers(workspaceId) {
+        return await this.workspaceRepository.findOne({
+            where: { id: workspaceId },
+            relations: { members: { user: true } },
+        });
+    }
+    async findDirectChannel(workspaceId, dmUserA, dmUserB) {
+        return await this.channelRepository.findOne({
+            where: {
+                isDirect: true,
+                dmUserA,
+                dmUserB,
+                workspace: { id: workspaceId },
+            },
+        });
     }
     async createChannel(channelData) {
         const channel = this.channelRepository.create(channelData);
@@ -55,7 +74,9 @@ let ChannelRepository = class ChannelRepository {
 ChannelRepository = __decorate([
     Injectable(),
     __param(0, InjectRepository(ChannelEntity)),
-    __metadata("design:paramtypes", [Repository])
+    __param(1, InjectRepository(WorkspaceEntity)),
+    __metadata("design:paramtypes", [Repository,
+        Repository])
 ], ChannelRepository);
 export { ChannelRepository };
 //# sourceMappingURL=channel.repository.js.map

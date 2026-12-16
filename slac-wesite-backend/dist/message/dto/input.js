@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { Field, InputType, Int } from '@nestjs/graphql';
+import { IsInt, IsOptional, IsString } from 'class-validator';
 let MessageParams = class MessageParams {
     channelId;
     workspaceId;
@@ -15,14 +16,19 @@ let MessageParams = class MessageParams {
 };
 __decorate([
     Field(() => Int),
+    IsInt(),
     __metadata("design:type", Number)
 ], MessageParams.prototype, "channelId", void 0);
 __decorate([
     Field(() => Int, { nullable: true }),
+    IsOptional(),
+    IsInt(),
     __metadata("design:type", Number)
 ], MessageParams.prototype, "workspaceId", void 0);
 __decorate([
     Field(() => Int, { nullable: true }),
+    IsOptional(),
+    IsInt(),
     __metadata("design:type", Number)
 ], MessageParams.prototype, "userId", void 0);
 MessageParams = __decorate([
@@ -36,14 +42,19 @@ let MessageInput = class MessageInput {
 };
 __decorate([
     Field({ nullable: true }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", String)
 ], MessageInput.prototype, "body", void 0);
 __decorate([
     Field({ nullable: true }),
+    IsOptional(),
+    IsString(),
     __metadata("design:type", String)
 ], MessageInput.prototype, "image", void 0);
 __decorate([
     Field(() => Int),
+    IsInt(),
     __metadata("design:type", Number)
 ], MessageInput.prototype, "channelId", void 0);
 MessageInput = __decorate([

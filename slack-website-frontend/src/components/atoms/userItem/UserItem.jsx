@@ -27,7 +27,6 @@ export const UserItem = ({
     image,
     variant
 }) => {
-    console.log('incoming label', label);
     const { currentWorkspace } = useCurrentWorkspace();
 
     return (
@@ -36,11 +35,14 @@ export const UserItem = ({
             variant="transparent"
             size="sm"
         >
-            <Link to={`/workspaces/${currentWorkspace?.id}/members/${id}`}>
-                <Avatar>
+            <Link
+                className='flex items-center gap-1.5 min-w-0'
+                to={`/workspaces/${currentWorkspace?.id}/members/${id}`}
+            >
+                <Avatar className='size-5 shrink-0'>
                     <AvatarImage src={image} className='rounded-md' />
                     <AvatarFallback
-                        className='rounded-md bg-sky-500 text-white'
+                        className='rounded-md bg-sky-500 text-white text-xs'
                     >
                         {label.charAt(0).toUpperCase()}
                     </AvatarFallback>

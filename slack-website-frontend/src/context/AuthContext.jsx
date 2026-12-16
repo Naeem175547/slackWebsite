@@ -22,7 +22,7 @@ export const AuthContextProvider = ({ children }) => {
       setAuth({
         user: null,
         token: null,
-        isLoading: true,
+        isLoading: false,
       });
     }
   }, []);

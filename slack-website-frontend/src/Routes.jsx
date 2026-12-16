@@ -10,6 +10,7 @@ import NotFound from './pages/notFound/notFound';
 import Channel from './pages/workspace/channel/channel';
 import { JoinPage } from './pages/workspace/joinPage';
 import { WorkspaceLayout } from './pages/workspace/layout';
+import Member from './pages/workspace/member/member';
 
 // Logged-out visitors go to sign-in; logged-in users see `loggedIn`
 const AuthRedirect = ({ loggedIn }) => {
@@ -60,6 +61,9 @@ export default function AppRoutes() {
         <Route 
             path="/workspaces/:workspaceId/channels/:channelId"
             element={<ProtectedRoute><WorkspaceLayout><Channel/></WorkspaceLayout></ProtectedRoute>} />
+        <Route
+            path="/workspaces/:workspaceId/members/:memberId"
+            element={<ProtectedRoute><WorkspaceLayout><Member/></WorkspaceLayout></ProtectedRoute>} />
 
       <Route path="/" element={<AuthRedirect loggedIn={<Navigate to="/home" replace />} />} />
       <Route path="/*" element={<AuthRedirect loggedIn={<NotFound />} />} />

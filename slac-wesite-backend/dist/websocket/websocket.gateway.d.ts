@@ -1,8 +1,10 @@
 import { Server, Socket } from 'socket.io';
 import { MessageService } from '../message/message.service.js';
+import { ChannelService } from '../channel/channel.service.js';
 export declare class WebsocketGateway {
     private readonly messageService;
-    constructor(messageService: MessageService);
+    private readonly channelService;
+    constructor(messageService: MessageService, channelService: ChannelService);
     server: Server;
     handleJoin(socket: Socket, data: {
         channelId: number;

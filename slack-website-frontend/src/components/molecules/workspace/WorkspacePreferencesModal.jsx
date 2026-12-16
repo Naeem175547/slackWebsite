@@ -170,13 +170,10 @@ export const WorkspacePreferencesModal = () => {
             />
 
             <DialogFooter>
-                <DialogClose asChild>
-                    <Button
-                        variant="outline"
-                        disabled={isPending}
-                    >
-                        Cancel
-                    </Button>
+                <DialogClose
+                    render={<Button variant="outline" disabled={isPending} />}
+                >
+                    Cancel
                 </DialogClose>
 
                 <Button

@@ -12,6 +12,7 @@ import { GraphQLError } from 'graphql';
 import { MessageRepository } from './message.repository.js';
 import { ChannelRepository } from '../channel/channel.repository.js';
 import { isUserMemberOfWorkspace } from '../helper/isUserMemberOfWorkspace.js';
+import { canUserAccessChannel } from '../helper/canUserAccessChannel.js';
 import { ChannelService } from '../channel/channel.service.js';
 import { UserService } from '../user/user.service.js';
 let MessageService = class MessageService {
@@ -35,10 +36,8 @@ let MessageService = class MessageService {
             if (!channel) {
                 throw new GraphQLError('Channel not found');
             }
-            const workspace = channel.workspace;
-            const isMember = isUserMemberOfWorkspace(workspace, userId);
-            if (!isMember) {
-                throw new GraphQLError('user not the member of workspace');
+            if (!canUserAccessChannel(channel, userId)) {
+                throw new GraphQLError('user not allowed to access this channel');
             }
             return await this.messageRepository.getPaginatedMessage(messageParams, page, limit);
         }

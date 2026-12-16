@@ -10,8 +10,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Args, Context, Int, Query, Resolver } from '@nestjs/graphql';
-import { FullChannelResponse } from './types/channel.type.js';
+import { Args, Context, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { ChannelResponse, FullChannelResponse } from './types/channel.type.js';
 import { ChannelService } from './channel.service.js';
 import { UseGuards } from '@nestjs/common';
 import { AuthGuards } from '../common/guards/auth.guard.js';
@@ -24,6 +24,9 @@ let ChannelResolver = class ChannelResolver {
         const userId = context.req.user.id;
         return this.channelService.getChannelByIdService(channelId, userId);
     }
+    getOrCreateDirectChannel(workspaceId, memberId, context) {
+        return this.channelService.getOrCreateDirectChannelService(workspaceId, memberId, context.req.user.id);
+    }
 };
 __decorate([
     Query(() => FullChannelResponse),
@@ -33,6 +36,15 @@ __decorate([
     __metadata("design:paramtypes", [Number, Object]),
     __metadata("design:returntype", void 0)
 ], ChannelResolver.prototype, "getChannelById", null);
+__decorate([
+    Mutation(() => ChannelResponse),
+    __param(0, Args('workspaceId', { type: () => Int })),
+    __param(1, Args('memberId', { type: () => Int })),
+    __param(2, Context()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Number, Object]),
+    __metadata("design:returntype", void 0)
+], ChannelResolver.prototype, "getOrCreateDirectChannel", null);
 ChannelResolver = __decorate([
     UseGuards(AuthGuards),
     Resolver(),

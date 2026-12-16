@@ -105,6 +105,7 @@ type WorkspacesResponse {
 type Channel {
   id: Float!
   name: String!
+  isDirect: Boolean
   createdAt: DateTime!
   updatedAt: DateTime!
 }
@@ -112,10 +113,17 @@ type Channel {
 type FullChannel {
   id: Float!
   name: String!
+  isDirect: Boolean
   createdAt: DateTime!
   messages: [Message!]!
   workspace: Workspace!
   updatedAt: DateTime!
+}
+
+type ChannelResponse {
+  success: Float!
+  message: String!
+  data: Channel
 }
 
 type FullChannelResponse {
@@ -151,6 +159,7 @@ type Mutation {
   signUp(createUserInput: CreateUserInput!): UserResponse!
   verifyToken(token: String!): Boolean!
   signIn(email: String!, password: String!): LoginResponse!
+  getOrCreateDirectChannel(workspaceId: Int!, memberId: Int!): ChannelResponse!
   createWorkspace(createWorkspaceInput: CreateWorkspaceInput!): WorkspaceResponse!
   deleteWorkspace(workspaceId: Int!): WorkspaceResponse!
   UpdateWorkspace(workspaceId: Int!, updateWorkspaceInput: UpdateWorkspaceInput!): WorkspaceResponse!

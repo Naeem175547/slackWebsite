@@ -11,6 +11,15 @@ export class ChannelEntity{
     @Column()
     name:string
 
+    @Column({ default: false })
+    isDirect:boolean
+
+    @Column({ type: 'int', nullable: true })
+    dmUserA:number | null
+
+    @Column({ type: 'int', nullable: true })
+    dmUserB:number | null
+
 
     @CreateDateColumn()
     createdAt:Date

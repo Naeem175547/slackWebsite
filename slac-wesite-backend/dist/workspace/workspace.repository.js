@@ -18,6 +18,12 @@ import { WorkspaceEntity } from './entity/workspace.entity.js';
 import { UserService } from '../user/user.service.js';
 import { WorkspaceMemberEntity } from './entity/workspace-member.entity.js';
 import { ChannelEntity } from '../channel/entity/channel.entity.js';
+function withoutDirectChannels(workspace) {
+    if (workspace?.channels) {
+        workspace.channels = workspace.channels.filter((channel) => !channel.isDirect);
+    }
+    return workspace;
+}
 let WorkRepository = class WorkRepository {
     workSpaceRepo;
     userService;
@@ -47,7 +53,7 @@ let WorkRepository = class WorkRepository {
         }
     }
     async findById(id) {
-        return await this.workSpaceRepo.findOne({
+        return withoutDirectChannels(await this.workSpaceRepo.findOne({
             where: {
                 id,
             },
@@ -58,10 +64,10 @@ let WorkRepository = class WorkRepository {
                 messages: true,
                 channels: true,
             },
-        });
+        }));
     }
     async getWorkspaceDetailsById(workspaceId) {
-        return await this.workSpaceRepo.findOne({
+        return withoutDirectChannels(await this.workSpaceRepo.findOne({
             where: { id: workspaceId },
             relations: {
                 members: {
@@ -70,7 +76,7 @@ let WorkRepository = class WorkRepository {
                 channels: true,
                 messages: true,
             },
-        });
+        }));
     }
     async update(id, updateWorkspaceDto) {
         const workspace = await this.workSpaceRepo.findOne({
@@ -119,7 +125,7 @@ let WorkRepository = class WorkRepository {
         }
     }
     async findByJoinCode(joinCode) {
-        return await this.workSpaceRepo.findOne({
+        return withoutDirectChannels(await this.workSpaceRepo.findOne({
             where: {
                 joinCode: joinCode.toUpperCase(),
             },
@@ -130,7 +136,7 @@ let WorkRepository = class WorkRepository {
                 },
                 messages: true,
             },
-        });
+        }));
     }
     async addMemberToWorkspace(workspaceId, userId, role) {
         try {
@@ -221,12 +227,12 @@ let WorkRepository = class WorkRepository {
                 workspace: workspace,
             });
             await this.channelRepository.save(channel);
-            return (await this.workSpaceRepo.findOne({
+            return withoutDirectChannels((await this.workSpaceRepo.findOne({
                 where: { id: workspaceId },
                 relations: {
                     channels: true,
                 },
-            }));
+            })));
         }
         catch (error) {
             if (error instanceof GraphQLError) {

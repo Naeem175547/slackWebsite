@@ -126,7 +126,7 @@ export const Editor = ({
     }, []);
 
     return (
-        <div className="flex flex-col justify-end w-full h-full">
+        <div className="flex flex-col justify-end w-full shrink-0">
             <div className="flex flex-col border border-slate-300 rounded-md overflow-hidden focus-within:shadow-sm focus-within:border-slate-400 bg-white transition">
                 <div className="h-full ql-custom" ref={containerRef} />
                 {image && (

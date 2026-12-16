@@ -11,6 +11,9 @@ export class Channel {
   @Field()
   name: string;
 
+  @Field({ nullable: true })
+  isDirect?: boolean;
+
   @Field()
   createdAt: Date;
 
@@ -25,6 +28,9 @@ export class FullChannel {
 
   @Field()
   name: string;
+
+  @Field({ nullable: true })
+  isDirect?: boolean;
 
   @Field()
   createdAt: Date;

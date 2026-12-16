@@ -10,14 +10,16 @@ export const ChannelHeader = ({ name }) => {
             className="bg-white border-b h-[50px] flex items-center px-4 overflow-hidden"
         >
             <Dialog>
-                <DialogTrigger asChild>
-                    <Button
-                        variant="ghost"
-                        className="text-lg font-semibold px-2 w-auto overflow-hidden"
-                    >
-                        <span># {name} </span>
-                        <FaChevronDown className='size-3 ml-2' />
-                    </Button>
+                <DialogTrigger
+                    render={
+                        <Button
+                            variant="ghost"
+                            className="text-lg font-semibold px-2 w-auto overflow-hidden"
+                        />
+                    }
+                >
+                    <span># {name} </span>
+                    <FaChevronDown className='size-3 ml-2' />
                 </DialogTrigger>
                 <DialogContent>
                     <DialogHeader>

@@ -3,12 +3,14 @@ import { Workspace } from '../../workspace/dto/workspace.type.js';
 export declare class Channel {
     id: number;
     name: string;
+    isDirect?: boolean;
     createdAt: Date;
     updatedAt: Date;
 }
 export declare class FullChannel {
     id: number;
     name: string;
+    isDirect?: boolean;
     createdAt: Date;
     messages: Message[];
     workspace: Workspace;

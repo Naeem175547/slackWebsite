@@ -1,6 +1,6 @@
-import { Args, Context, Int, Query, Resolver } from '@nestjs/graphql';
+import { Args, Context, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
 
-import { FullChannelResponse } from './types/channel.type.js';
+import { ChannelResponse, FullChannelResponse } from './types/channel.type.js';
 import { ChannelService } from './channel.service.js';
 import { UseGuards } from '@nestjs/common';
 import { AuthGuards } from '../common/guards/auth.guard.js';
@@ -12,11 +12,24 @@ export class ChannelResolver {
 
   @Query(() => FullChannelResponse)
   getChannelById(
-    @Args('channelId',{type:()=>Int!}) channelId: number,
+    @Args('channelId', { type: () => Int }) channelId: number,
     @Context() context: any,
   ) {
     const userId = context.req.user.id;
 
     return this.channelService.getChannelByIdService(channelId, userId);
+  }
+
+  @Mutation(() => ChannelResponse)
+  getOrCreateDirectChannel(
+    @Args('workspaceId', { type: () => Int }) workspaceId: number,
+    @Args('memberId', { type: () => Int }) memberId: number,
+    @Context() context: any,
+  ) {
+    return this.channelService.getOrCreateDirectChannelService(
+      workspaceId,
+      memberId,
+      context.req.user.id,
+    );
   }
 }

@@ -13,6 +13,7 @@ import { Workspace } from '../../workspace/dto/workspace.type.js';
 let Channel = class Channel {
     id;
     name;
+    isDirect;
     createdAt;
     updatedAt;
 };
@@ -24,6 +25,10 @@ __decorate([
     Field(),
     __metadata("design:type", String)
 ], Channel.prototype, "name", void 0);
+__decorate([
+    Field({ nullable: true }),
+    __metadata("design:type", Boolean)
+], Channel.prototype, "isDirect", void 0);
 __decorate([
     Field(),
     __metadata("design:type", Date)
@@ -39,6 +44,7 @@ export { Channel };
 let FullChannel = class FullChannel {
     id;
     name;
+    isDirect;
     createdAt;
     messages;
     workspace;
@@ -52,6 +58,10 @@ __decorate([
     Field(),
     __metadata("design:type", String)
 ], FullChannel.prototype, "name", void 0);
+__decorate([
+    Field({ nullable: true }),
+    __metadata("design:type", Boolean)
+], FullChannel.prototype, "isDirect", void 0);
 __decorate([
     Field(),
     __metadata("design:type", Date)

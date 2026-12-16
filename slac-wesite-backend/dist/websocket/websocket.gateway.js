@@ -14,18 +14,29 @@ import { ConnectedSocket, MessageBody, SubscribeMessage, WebSocketGateway, WebSo
 import { Server, Socket } from 'socket.io';
 import { JOIN_CHANNEL, LEAVE_CHANNEL, NEW_MESSAGE_EVENT, NEW_MESSAGE_RECEIVED_EVENT, } from './utils/eventConstant.js';
 import { MessageService } from '../message/message.service.js';
+import { ChannelService } from '../channel/channel.service.js';
 import { UseGuards } from '@nestjs/common';
 import { WsJwtGuard } from '../common/guards/websocket.guard.js';
 let WebsocketGateway = class WebsocketGateway {
     messageService;
-    constructor(messageService) {
+    channelService;
+    constructor(messageService, channelService) {
         this.messageService = messageService;
+        this.channelService = channelService;
     }
     server;
     async handleJoin(socket, data) {
         if (!data?.channelId) {
             return {
                 message: 'channelId is required',
+            };
+        }
+        try {
+            await this.channelService.getChannelByIdService(Number(data.channelId), socket.data.user.id);
+        }
+        catch {
+            return {
+                message: 'You are not allowed to join this channel',
             };
         }
         const roomId = data.channelId.toString();
@@ -113,7 +124,8 @@ __decorate([
 WebsocketGateway = __decorate([
     WebSocketGateway({ cors: { origin: 'http://localhost:5173' } }),
     UseGuards(WsJwtGuard),
-    __metadata("design:paramtypes", [MessageService])
+    __metadata("design:paramtypes", [MessageService,
+        ChannelService])
 ], WebsocketGateway);
 export { WebsocketGateway };
 //# sourceMappingURL=websocket.gateway.js.map

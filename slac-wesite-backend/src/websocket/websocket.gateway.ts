@@ -16,13 +16,17 @@ import {
 } from './utils/eventConstant.js';
 
 import { MessageService } from '../message/message.service.js';
+import { ChannelService } from '../channel/channel.service.js';
 import { UseGuards } from '@nestjs/common';
 import { WsJwtGuard } from '../common/guards/websocket.guard.js';
 
 @WebSocketGateway({ cors: { origin: 'http://localhost:5173' } })
 @UseGuards(WsJwtGuard)
 export class WebsocketGateway {
-  constructor(private readonly messageService: MessageService) {}
+  constructor(
+    private readonly messageService: MessageService,
+    private readonly channelService: ChannelService,
+  ) {}
 
   @WebSocketServer()
   server: Server;
@@ -36,6 +40,17 @@ export class WebsocketGateway {
     if (!data?.channelId) {
       return {
         message: 'channelId is required',
+      };
+    }
+
+    try {
+      await this.channelService.getChannelByIdService(
+        Number(data.channelId),
+        socket.data.user.id,
+      );
+    } catch {
+      return {
+        message: 'You are not allowed to join this channel',
       };
     }
 

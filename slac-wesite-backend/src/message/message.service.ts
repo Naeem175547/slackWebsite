@@ -5,6 +5,7 @@ import { MessageRepository } from './message.repository.js';
 import { MessageInput, MessageParams } from './dto/input.js';
 import { ChannelRepository } from '../channel/channel.repository.js';
 import { isUserMemberOfWorkspace } from '../helper/isUserMemberOfWorkspace.js';
+import { canUserAccessChannel } from '../helper/canUserAccessChannel.js';
 import { Context } from '@nestjs/graphql';
 import { ChannelService } from '../channel/channel.service.js';
 import { UserService } from '../user/user.service.js';
@@ -37,11 +38,8 @@ export class MessageService {
         throw new GraphQLError('Channel not found');
       }
 
-      const workspace = channel.workspace;
-      const isMember = isUserMemberOfWorkspace(workspace, userId);
-
-      if (!isMember) {
-        throw new GraphQLError('user not the member of workspace');
+      if (!canUserAccessChannel(channel, userId)) {
+        throw new GraphQLError('user not allowed to access this channel');
       }
 
       return await this.messageRepository.getPaginatedMessage(

@@ -9,7 +9,6 @@ import { WorkspaceInviteModal } from '@/components/organisms/model/WorkspaceInvi
 
 export const WorkspacePanelHeader = ({ workspace }) => {
 
-    console.log('workspace is', workspace);
     const workspacemembers = workspace?.members;
     const { auth } = useAuth(); 
     // console.log(auth);
@@ -39,16 +38,18 @@ export const WorkspacePanelHeader = ({ workspace }) => {
             className='flex items-center justify-between px-4 h-[50px] gap-0.5'
         >
             <DropdownMenu>
-                <DropdownMenuTrigger>
-                    <Button
-                        variant='transparent'
-                        className='font-semibold text-lg w-auto p-1.5 overflow-hidden'
-                    >
-                        <span className='truncate'>
-                            {workspace?.name}
-                        </span>
-                        <ChevronDownIcon className='size-5 ml-1' />
-                    </Button>
+                <DropdownMenuTrigger
+                    render={
+                        <Button
+                            variant='transparent'
+                            className='font-semibold text-lg w-auto p-1.5 overflow-hidden'
+                        />
+                    }
+                >
+                    <span className='truncate'>
+                        {workspace?.name}
+                    </span>
+                    <ChevronDownIcon className='size-5 ml-1' />
                 </DropdownMenuTrigger>
 
                 <DropdownMenuContent side='bottom' align='start' className='w-64'>

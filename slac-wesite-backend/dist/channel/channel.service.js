@@ -7,8 +7,9 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { Injectable, NotFoundException, UnauthorizedException, } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, UnauthorizedException, } from '@nestjs/common';
 import { ChannelRepository } from './channel.repository.js';
+import { canUserAccessChannel } from '../helper/canUserAccessChannel.js';
 import { isUserMemberOfWorkspace } from '../helper/isUserMemberOfWorkspace.js';
 let ChannelService = class ChannelService {
     channelRepository;
@@ -16,20 +17,39 @@ let ChannelService = class ChannelService {
         this.channelRepository = channelRepository;
     }
     async getChannelByIdService(channelId, userId) {
-        try {
-            const channel = await this.channelRepository.getChannelWithAllDetails(channelId);
-            if (!channel || !channel.workspace) {
-                throw new NotFoundException('Channel not found with the provided ID');
-            }
-            const isUserPartOfWorkspace = isUserMemberOfWorkspace(channel.workspace, userId);
-            if (!isUserPartOfWorkspace) {
-                throw new UnauthorizedException('User is not a member of the workspace and hence cannot access the channel');
-            }
-            return channel;
+        const channel = await this.channelRepository.getChannelWithAllDetails(channelId);
+        if (!channel || !channel.workspace) {
+            throw new NotFoundException('Channel not found with the provided ID');
         }
-        catch (error) {
-            throw error;
+        if (!canUserAccessChannel(channel, userId)) {
+            throw new UnauthorizedException('User is not allowed to access this channel');
         }
+        return channel;
+    }
+    async getOrCreateDirectChannelService(workspaceId, memberId, userId) {
+        const workspace = await this.channelRepository.getWorkspaceWithMembers(workspaceId);
+        if (!workspace) {
+            throw new NotFoundException('Workspace not found');
+        }
+        if (!isUserMemberOfWorkspace(workspace, userId)) {
+            throw new UnauthorizedException('You are not a member of this workspace');
+        }
+        if (!isUserMemberOfWorkspace(workspace, memberId)) {
+            throw new BadRequestException('User is not a member of this workspace');
+        }
+        const dmUserA = Math.min(userId, memberId);
+        const dmUserB = Math.max(userId, memberId);
+        const existing = await this.channelRepository.findDirectChannel(workspaceId, dmUserA, dmUserB);
+        if (existing) {
+            return existing;
+        }
+        return await this.channelRepository.createChannel({
+            name: `dm-${dmUserA}-${dmUserB}`,
+            isDirect: true,
+            dmUserA,
+            dmUserB,
+            workspace,
+        });
     }
 };
 ChannelService = __decorate([

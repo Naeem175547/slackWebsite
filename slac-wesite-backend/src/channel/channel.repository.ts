@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { ChannelEntity } from './entity/channel.entity.js';
 import { CreateChannelInput } from './dto/update.channel.input.js';
 import { Repository } from 'typeorm/repository/Repository.js';
+import { WorkspaceEntity } from '../workspace/entity/workspace.entity.js';
 
 @Injectable()
 export class ChannelRepository {
@@ -10,7 +11,27 @@ export class ChannelRepository {
   constructor(
     @InjectRepository(ChannelEntity)
     private channelRepository: Repository<ChannelEntity>,
+    @InjectRepository(WorkspaceEntity)
+    private workspaceRepository: Repository<WorkspaceEntity>,
   ) {}
+
+  async getWorkspaceWithMembers(workspaceId: number) {
+    return await this.workspaceRepository.findOne({
+      where: { id: workspaceId },
+      relations: { members: { user: true } },
+    });
+  }
+
+  async findDirectChannel(workspaceId: number, dmUserA: number, dmUserB: number) {
+    return await this.channelRepository.findOne({
+      where: {
+        isDirect: true,
+        dmUserA,
+        dmUserB,
+        workspace: { id: workspaceId },
+      },
+    });
+  }
   async createChannel(channelData: CreateChannelInput): Promise<any> {
     const channel = this.channelRepository.create(channelData);
     await this.channelRepository.save(channel);
